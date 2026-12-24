@@ -1,0 +1,22 @@
+{
+  "name": "scratch-off-signatures",
+  "version": "0.1.0",
+  "description": "Lamport one-time signatures as physical scratch cards: generator, verifier and forgery demo.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "scratch-cards": "bin/scratch-cards.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "cards": "node bin/scratch-cards.js",
+    "examples": "node scripts/make-examples.js",
+    "serve": "python3 -m http.server 8137"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0"
+  }
+}
