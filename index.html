@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch to Sign: a Lamport signature on a scratch card</title>
+<meta name="description" content="Companion page for Lamport one-time signature scratch cards: sign, verify, and see why a key signs only once.">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <p class="kicker">Lamport one-time signature</p>
+    <h1>Scratch to sign</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <p class="alert" id="link-error" hidden></p>
+
+  <section class="card" aria-labelledby="card-title">
+    <div class="card-head">
+      <h2 id="card-title"><span class="label">Key</span> <span class="mono" id="card-id"></span></h2>
+      <p class="card-kind" id="card-kind"></p>
+    </div>
+    <div class="pairs" id="pairs"></div>
+    <p class="note" id="card-status" role="status"></p>
+    <p class="card-legend">Under each panel: a secret code. Beneath it: the first 5 hex digits of that code's SHA-256. The 32 hashes are the public key.</p>
+    <div class="card-actions">
+      <button type="button" class="quiet" id="reset">Cover all panels again</button>
+      <button type="button" class="quiet" id="deal">Deal a new virtual card</button>
+      <a class="quiet" id="public-link" href="#" target="_blank" rel="noopener">Open this card's public half in a new tab</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="sign-title">
+    <h2 id="sign-title"><span class="step">1</span> Sign or verify a message</h2>
+    <label for="message">The message</label>
+    <input id="message" type="text" autocomplete="off" placeholder="I owe Bob a beer" maxlength="280">
+    <div class="bits" id="bits" aria-live="polite"></div>
+    <p class="verdict" id="verdict" role="status"></p>
+    <div class="row">
+      <button type="button" id="sign-now">Scratch these panels</button>
+    </div>
+    <details id="by-hand">
+      <summary>Check it with nothing but SHA-256</summary>
+      <p>The 16 bits are the first 4 hex digits of:</p>
+      <pre id="hand-message"></pre>
+      <p>and a panel's printed hash is the first 5 hex digits of, for example:</p>
+      <pre id="hand-box"></pre>
+    </details>
+  </section>
+
+  <section aria-labelledby="break-title">
+    <h2 id="break-title"><span class="step">2</span> Sign twice, and break it</h2>
+    <p>A signature shows one secret from every pair. Sign a second message with the same card and, wherever the
+      two messages' bits differ, both secrets of a pair are showing. Anything that can be spelled with showing
+      panels is a valid signature, whether the owner meant it or not.</p>
+    <dl class="stats" id="stats"></dl>
+    <p id="odds"></p>
+    <label for="template">Messages to try (<code>{n}</code> counts up)</label>
+    <input id="template" type="text" autocomplete="off" value="I owe you {n} beers" maxlength="200">
+    <div class="row">
+      <button type="button" id="forge">Find messages this card already signs</button>
+    </div>
+    <p class="note" id="forge-status" role="status"></p>
+    <ul class="hits" id="hits"></ul>
+  </section>
+
+  <section aria-labelledby="crack-title">
+    <h2 id="crack-title"><span class="step">3</span> Why real keys are bigger</h2>
+    <p>A real Lamport key has 256 pairs of 256-bit secrets. This card has 16 pairs of 20-bit secrets so that it fits
+      in your hand, which means nobody needs to wait for you to slip up: a covered panel can be guessed from its
+      printed hash by trying all 1,048,576 possible codes.</p>
+    <div class="row">
+      <button type="button" id="crack-one">Guess one covered panel</button>
+      <button type="button" class="quiet" id="crack-all">Guess every covered panel</button>
+    </div>
+    <p class="note" id="crack-status" role="status"></p>
+  </section>
+
+  <footer>
+    <p>Everything here runs in your browser; nothing is sent anywhere. The scheme, sizes and file formats are in the
+      <a href="https://github.com/pqcnerd/scratch-off-signatures">project repository</a>, along with the generator
+      for printing your own cards.</p>
+  </footer>
+</main>
+<script type="module" src="web/app.js"></script>
+</body>
+</html>
